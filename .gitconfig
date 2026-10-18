@@ -25,7 +25,7 @@
 
 ################# For `delta` configuration #################
 [core]
-  pager = delta
+  pager = cat
 
 [delta]
   features = defaults unobtrusive-line-numbers decorations dark
