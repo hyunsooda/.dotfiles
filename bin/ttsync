@@ -18,7 +18,7 @@ name="ttm-$server"
 
 # Build outputs and per-machine caches; all of these are git-ignored too.
 ignores=(
-    /build /build_Release /generated /runtime /.cache /.cpmcache /.venv /.clangd /uv.lock
+    /build /build_Release /generated /runtime /.cache /.cpmcache /.venv /python_env /.clangd /uv.lock
     /tt_metal/llrt/hal/generated /tt_metal/pre-compiled
     /ttnn/ttnn/_ttnn.so /ttnn/ttnn.egg-info /tools/triage/inspector_capnp.pyi
     .omc __pycache__
