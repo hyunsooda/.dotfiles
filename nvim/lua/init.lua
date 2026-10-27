@@ -464,6 +464,11 @@ mason_lspconfig.setup {
   automatic_enable = false,
 }
 
+-- Keep clangd from eating all CPU/RAM while indexing large C++ projects
+vim.lsp.config('clangd', {
+  cmd = { 'clangd', '--background-index', '--background-index-priority=low', '-j=4', '--pch-storage=disk', '--malloc-trim' },
+})
+
 for server_name, server_settings in pairs(servers) do
   vim.lsp.config(server_name, {
     capabilities = capabilities,
