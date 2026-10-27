@@ -423,7 +423,13 @@ local servers = {
   hls = {},
   ts_ls = {},
   solidity_ls_nomicfoundation = {},
-  basedpyright = {},
+  -- Auto-import candidates index the whole tt-metal tree + site-packages and
+  -- blow basedpyright's 4GB node heap (OOM ~30s after the first plain-word completion).
+  basedpyright = {
+    basedpyright = {
+      analysis = { autoImportCompletions = false },
+    },
+  },
 
   lua_ls = {
     Lua = {
