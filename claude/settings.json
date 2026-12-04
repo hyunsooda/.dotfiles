@@ -4,14 +4,14 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "node $HOME/.claude/hud/omc-hud.mjs"
+    "command": "node ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hud/omc-hud.mjs"
   },
   "enabledPlugins": {
-    "lua-lsp@claude-plugins-official": true,
-    "gopls-lsp@claude-plugins-official": true,
     "oh-my-claudecode@omc": true,
+    "ponytail@ponytail": true,
     "superpowers@claude-plugins-official": true,
-    "ponytail@ponytail": true
+    "lua-lsp@claude-plugins-official": true,
+    "codex@openai-codex": true
   },
   "extraKnownMarketplaces": {
     "omc": {
@@ -25,15 +25,20 @@
         "source": "github",
         "repo": "DietrichGebert/ponytail"
       }
+    },
+    "openai-codex": {
+      "source": {
+        "source": "github",
+        "repo": "openai/codex-plugin-cc"
+      }
     }
   },
-  "effortLevel": "xhigh",
-  "voice": {
-    "enabled": true,
-    "mode": "hold"
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
   },
-  "skipDangerousModePermissionPrompt": true,
+  "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
-  "theme": "dark",
-  "voiceEnabled": true
+  "theme": "dark"
 }
