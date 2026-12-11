@@ -554,12 +554,6 @@ vim.keymap.set('n', 'K', function()
   })
 end, { desc = "LSP 도움말 보기 (에러 방지)" })
 
-vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
-  vim.lsp.handlers.hover, {
-    syntax = "plain",
-  }
-)
-
 vim.diagnostic.config({
   virtual_text = true,
   -- virtual_lines = true, -- too verbose
