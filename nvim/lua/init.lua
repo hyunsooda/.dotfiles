@@ -744,3 +744,8 @@ require('lualine').setup({
     },
   },
 })
+
+-- Directory listing (`vi .`): v opens in a vertical split, like netrw
+vim.api.nvim_create_autocmd('FileType', { pattern = 'directory', callback = function(ev)
+  vim.keymap.set('n', 'v', '<Plug>(nvim-dir-vsplit)<C-w>p', { buffer = ev.buf, remap = true })
+end })
